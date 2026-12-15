@@ -1,0 +1,411 @@
+{
+  "spec_version": 1,
+  "date": {
+    "sap": "posting_date",
+    "tally": "voucher_date",
+    "bank": "txn_date",
+    "format": "%Y-%m-%d"
+  },
+  "direction": {
+    "tally": {
+      "debit": "in",
+      "credit": "out"
+    },
+    "bank": {
+      "credit": "in",
+      "debit": "out"
+    },
+    "sap": {
+      "Sales": "in",
+      "Purchase": "out"
+    }
+  },
+  "amount": {
+    "sap": "gross",
+    "tally": "amount",
+    "bank": "amount",
+    "absolute": true,
+    "decimals": 2
+  },
+  "party": {
+    "output": "party_id",
+    "only_customers_and_vendors": true
+  },
+  "party_categories": {
+    "V20133": "Materials",
+    "V20107": "Materials",
+    "V20225": "Subcontract",
+    "V20147": "Materials",
+    "V20321": "Equipment hire",
+    "V20314": "Equipment hire",
+    "V20143": "Materials",
+    "V20129": "Materials",
+    "V20318": "Equipment hire",
+    "V20111": "Materials",
+    "V20211": "Subcontract",
+    "V20218": "Subcontract",
+    "V20418": "Professional fees",
+    "V20214": "Subcontract",
+    "V20104": "Materials",
+    "V20118": "Materials",
+    "V20311": "Equipment hire",
+    "V20140": "Materials",
+    "V20115": "Materials",
+    "V20221": "Subcontract",
+    "V20232": "Subcontract",
+    "V20150": "Materials",
+    "V20136": "Materials",
+    "V20511": "Logistics",
+    "V20122": "Materials",
+    "V20154": "Materials",
+    "V20125": "Materials",
+    "V20421": "Professional fees",
+    "V20425": "Professional fees",
+    "V20228": "Subcontract",
+    "V20514": "Logistics",
+    "V20411": "Professional fees",
+    "V20414": "Professional fees"
+  },
+  "category_definitions": [
+    {
+      "category": "Materials",
+      "keywords": [
+        "aggregate",
+        "block",
+        "brick",
+        "cable",
+        "cement",
+        "concrete",
+        "electrical good",
+        "electricals",
+        "gla",
+        "glass",
+        "granite",
+        "hardware",
+        "paint",
+        "plumbing",
+        "plumbing item",
+        "ready mix",
+        "ready-mix",
+        "ready-mix concrete",
+        "sand",
+        "sanitary",
+        "steel",
+        "tile",
+        "timber",
+        "waterproofing"
+      ]
+    },
+    {
+      "category": "Subcontract",
+      "keywords": [
+        "bar bending",
+        "contractor",
+        "earthwork",
+        "earthwork contractor",
+        "earthworks",
+        "electrical",
+        "electrical contractor",
+        "fabrication",
+        "labour",
+        "painting",
+        "painting contractor",
+        "shuttering"
+      ]
+    },
+    {
+      "category": "Equipment hire",
+      "keywords": [
+        "crane",
+        "earthmover",
+        "equipment hire",
+        "scaffolding",
+        "transit mixer"
+      ]
+    },
+    {
+      "category": "Professional fees",
+      "keywords": [
+        "architect",
+        "consultant",
+        "laborator",
+        "security",
+        "security service",
+        "surveyor",
+        "testing",
+        "testing lab"
+      ]
+    },
+    {
+      "category": "Logistics",
+      "keywords": [
+        "carrier",
+        "diesel",
+        "fuel",
+        "logistics",
+        "petroleum",
+        "roadlines",
+        "transport"
+      ]
+    }
+  ],
+  "category_rules": [
+    {
+      "id": "5a-revenue",
+      "category": "Revenue",
+      "when": {
+        "all": [
+          {
+            "field": "source",
+            "op": "eq",
+            "value": "sap"
+          },
+          {
+            "field": "doc_type",
+            "op": "eq",
+            "value": "Sales"
+          }
+        ]
+      }
+    },
+    {
+      "id": "5a-collections",
+      "category": "Collections",
+      "when": {
+        "all": [
+          {
+            "field": "source",
+            "op": "in",
+            "value": [
+              "tally",
+              "bank"
+            ]
+          },
+          {
+            "field": "party_kind",
+            "op": "eq",
+            "value": "customer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "5b-vendor-category",
+      "category": "{party_category}",
+      "when": {
+        "field": "party_kind",
+        "op": "eq",
+        "value": "vendor"
+      }
+    },
+    {
+      "id": "5d-bank-charges",
+      "category": "Bank charges",
+      "when": {
+        "field": "text",
+        "op": "regex",
+        "value": "chgs|charges|chrg"
+      }
+    },
+    {
+      "id": "5c-payroll",
+      "category": "Payroll",
+      "when": {
+        "field": "text",
+        "op": "contains_any",
+        "value": [
+          "salary",
+          "salaries",
+          "sal upload",
+          "payroll"
+        ]
+      }
+    },
+    {
+      "id": "5c-statutory",
+      "category": "Statutory",
+      "when": {
+        "field": "text",
+        "op": "regex",
+        "value": "\\bgst\\b|\\btds\\b|\\bpf\\b|\\besi\\b|epfo|cbdt|tax pmt|gstr"
+      }
+    },
+    {
+      "id": "5c-rent",
+      "category": "Rent",
+      "when": {
+        "field": "text",
+        "op": "contains_any",
+        "value": [
+          "rent"
+        ]
+      }
+    },
+    {
+      "id": "5c-finance-cost",
+      "category": "Finance cost",
+      "when": {
+        "field": "text",
+        "op": "contains_any",
+        "value": [
+          "loan",
+          "emi"
+        ]
+      }
+    },
+    {
+      "id": "5d-interest-income",
+      "category": "Interest income",
+      "when": {
+        "all": [
+          {
+            "field": "direction",
+            "op": "eq",
+            "value": "in"
+          },
+          {
+            "field": "text",
+            "op": "regex",
+            "value": "interest|\\bint\\b"
+          }
+        ]
+      }
+    }
+  ],
+  "default_category": "",
+  "reference": {
+    "fields": [
+      "narration",
+      "description",
+      "ledger",
+      "bank_ref"
+    ],
+    "sap_records_use_own_reference": true,
+    "customer_format": "INV-{number}",
+    "vendor_format": "{prefix}/{number}/{fy}",
+    "require_sap_match": true,
+    "same_party_only": true,
+    "sort": true,
+    "separator": ";"
+  },
+  "flags": [
+    {
+      "id": "7-high-value",
+      "flag": "high_value",
+      "when": {
+        "field": "amount",
+        "op": "gte",
+        "value": 1000000.0
+      }
+    },
+    {
+      "id": "7-no-reference",
+      "flag": "no_reference",
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "field": "voucher_type",
+                "op": "in",
+                "value": [
+                  "Receipt",
+                  "Payment"
+                ]
+              },
+              {
+                "field": "source",
+                "op": "eq",
+                "value": "bank"
+              }
+            ]
+          },
+          {
+            "field": "party_id",
+            "op": "not_blank"
+          },
+          {
+            "field": "reference",
+            "op": "blank"
+          }
+        ]
+      }
+    },
+    {
+      "id": "7-cheque",
+      "flag": "cheque",
+      "when": {
+        "any": [
+          {
+            "all": [
+              {
+                "field": "source",
+                "op": "eq",
+                "value": "bank"
+              },
+              {
+                "field": "is_cheque",
+                "op": "eq",
+                "value": true
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "field": "source",
+                "op": "eq",
+                "value": "tally"
+              },
+              {
+                "field": "cheque_number",
+                "op": "not_blank"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "flags_sort": true,
+  "flags_separator": ";",
+  "ambiguities": [],
+  "unsupported": [],
+  "rules_hash": "af78083f3b5ae057",
+  "compiled_by": "offline reader",
+  "party_category_source": {
+    "V20133": "keyword 'paint'",
+    "V20107": "keyword 'steel'",
+    "V20225": "keyword 'fabrication'",
+    "V20147": "keyword 'steel'",
+    "V20321": "keyword 'scaffolding'",
+    "V20314": "keyword 'crane'",
+    "V20143": "keyword 'timber'",
+    "V20129": "keyword 'plumbing'",
+    "V20318": "keyword 'transit mixer'",
+    "V20111": "keyword 'aggregate'",
+    "V20211": "keyword 'contractor'",
+    "V20218": "keyword 'electrical contractor'",
+    "V20418": "keyword 'surveyor'",
+    "V20214": "keyword 'shuttering'",
+    "V20104": "keyword 'cement'",
+    "V20118": "keyword 'block'",
+    "V20311": "keyword 'equipment hire'",
+    "V20140": "keyword 'glass'",
+    "V20115": "keyword 'ready-mix concrete'",
+    "V20221": "keyword 'bar bending'",
+    "V20232": "keyword 'earthworks'",
+    "V20150": "keyword 'waterproofing'",
+    "V20136": "keyword 'sanitary'",
+    "V20511": "keyword 'roadlines'",
+    "V20122": "keyword 'hardware'",
+    "V20154": "keyword 'granite'",
+    "V20125": "keyword 'electricals'",
+    "V20421": "keyword 'security service'",
+    "V20425": "keyword 'testing lab'",
+    "V20228": "keyword 'painting contractor'",
+    "V20514": "keyword 'diesel'",
+    "V20411": "keyword 'consultant'",
+    "V20414": "keyword 'architect'"
+  }
+}

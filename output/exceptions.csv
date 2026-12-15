@@ -1,0 +1,11 @@
+source,record_id,exception_type,note
+tally,PMT-2325,duplicate,Same payment entered twice (see PMT-2322)
+tally,PMT-2361,duplicate,Same payment entered twice (see PMT-2354)
+tally,PMT-2383,unmatched,Cheque issued but not yet presented at the bank
+tally,PMT-2399,unmatched,Cheque issued but not yet presented at the bank
+tally,PMT-2401,unmatched,Cheque issued but not yet presented at the bank
+tally,RCT-0530,amount_mismatch,Bank credit is Rs 29.50 less than the voucher: customer's bank deducted charges
+tally,RCT-0542,amount_mismatch,Bank line T26091400789 is Rs 29.50 less than this voucher plus RCT-0543: customer's bank deducted charges
+tally,RCT-0543,amount_mismatch,Bank line T26091400789 is Rs 29.50 less than this voucher plus RCT-0542: customer's bank deducted charges
+tally,RCT-0557,needs_review,Part payment with no invoice reference; cannot tell which invoice it is for yet
+tally,RCT-0578,unmatched,Not yet on the bank statement (recorded at the end of the period)

@@ -1,0 +1,6 @@
+source,record_id,exception_type,note
+bank,T26081200447,unmatched,Bank charge not booked in Tally
+tally,PMT-2043,duplicate,Same payment entered twice (see PMT-2030)
+tally,RCT-0484,amount_mismatch,Bank line T26081700479 is Rs 11.80 less than this voucher plus RCT-0485: customer's bank deducted charges
+tally,RCT-0485,amount_mismatch,Bank line T26081700479 is Rs 11.80 less than this voucher plus RCT-0484: customer's bank deducted charges
+tally,RCT-0497,needs_review,"Booked as Receipt on the Debit (money in) side, but the narration and bank show a payment to Safesite Security; correct the voucher"
